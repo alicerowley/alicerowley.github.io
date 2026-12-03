@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Alice Rowley | Electrical Engineering, UC San Diego</title>
   <meta name="description" content="Alice Rowley is an electrical engineering undergraduate at UC San Diego researching 2D materials and plasmonic light emitters.">
-  <link rel="stylesheet" href="style.css?v=5">
+  <link rel="stylesheet" href="style.css?v=6">
 </head>
 <body>
   <header class="site-header">
@@ -81,15 +81,20 @@
             <text x="257" y="164" class="lbl small">E₁</text>
             <!-- wavefunction -->
             <path d="M145 160 Q 172 130 197 160 T 250 160" class="wave" fill="none"/>
-            <!-- electron -->
+            <!-- electron: tunnels in, drops to the lower level, then fades -->
             <circle r="7" class="electron">
-              <animateMotion dur="3.2s" repeatCount="indefinite" path="M60 100 L130 100 L170 100 L210 100 L210 160"/>
+              <animateMotion dur="4s" repeatCount="indefinite" calcMode="linear"
+                keyPoints="0;1;1" keyTimes="0;0.5;1" path="M60 100 L210 100 L210 160"/>
+              <animate attributeName="opacity" values="1;1;0;0" keyTimes="0;0.5;0.56;1" dur="4s" repeatCount="indefinite"/>
             </circle>
-            <!-- photon -->
-            <path d="M205 192 q8 -12 16 0 t16 0 t16 0" class="photon" fill="none">
-              <animate attributeName="stroke-opacity" values="0;0;1;0" keyTimes="0;0.55;0.7;1" dur="3.2s" repeatCount="indefinite"/>
-            </path>
-            <text x="262" y="212" class="lbl small">hν</text>
+            <!-- photon: appears halfway down the drop, then travels right -->
+            <g transform="translate(210 130)" opacity="0">
+              <path d="M0 0 q8 -12 16 0 t16 0 t16 0 t16 0" class="photon" fill="none"/>
+              <text x="22" y="-14" class="lbl small">hν</text>
+              <animateMotion dur="4s" repeatCount="indefinite" calcMode="linear"
+                keyPoints="0;0;1" keyTimes="0;0.43;1" path="M0 0 L125 0"/>
+              <animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;0.43;0.47;0.9;1" dur="4s" repeatCount="indefinite"/>
+            </g>
           </svg>
           <figcaption>Schematic: an electron tunnels in, relaxes in the well and emits a photon.</figcaption>
         </figure>
