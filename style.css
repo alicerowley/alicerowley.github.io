@@ -50,8 +50,7 @@ main { max-width: 960px; margin: 0 auto; padding: 0 24px; }
 .eyebrow { font-family: var(--mono); color: var(--c1); letter-spacing: .15em; margin: 0 0 8px; }
 .hero h1 {
   font-size: clamp(2.8rem, 9vw, 5.2rem); line-height: 1; margin: 0 0 18px; letter-spacing: -.02em;
-  background: linear-gradient(90deg, var(--c1), var(--c3) 55%, var(--c2));
-  -webkit-background-clip: text; background-clip: text; color: transparent;
+  color: var(--fg);
 }
 .lead { font-size: 1.25rem; color: var(--muted); }
 .tags { display: flex; flex-wrap: wrap; gap: 8px; padding: 0; }
