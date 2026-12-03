@@ -138,3 +138,8 @@ footer { text-align: center; color: var(--muted); padding: 64px 24px 32px; font:
 .pair img, .photo img { box-shadow: none; }
 
 .card .diagram { max-width: 460px; margin: 16px auto 0; }
+
+/* No halo or outline on photos */
+.photo-pair img, .photo img { box-shadow: none !important; border: 0; filter: none; outline: none; }
+.card .diagram { max-width: 300px; margin: 14px auto 0; padding: 10px; }
+.diagram figcaption, .card .diagram figcaption { text-align: center; }
