@@ -136,3 +136,5 @@ footer { text-align: center; color: var(--muted); padding: 64px 24px 32px; font:
 .photo-pair { margin-top: 24px; }
 .pair img { object-position: center 25%; }
 .pair img, .photo img { box-shadow: none; }
+
+.card .diagram { max-width: 460px; margin: 16px auto 0; }
