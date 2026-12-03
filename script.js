@@ -24,9 +24,6 @@
     w = canvas.clientWidth; h = canvas.clientHeight;
     canvas.width = w * dpr; canvas.height = h * dpr;
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    beams = [0.22, 0.5, 0.78].map(function (f, i) {
-      return { y: h * f, phase: i * 2, speed: 0.4 + i * 0.15 };
-    });
     packets = [];
     for (var i = 0; i < 9; i++) packets.push(spawn(true));
   }
@@ -49,19 +46,6 @@
     var light = root.getAttribute("data-theme") === "light";
     ctx.globalCompositeOperation = light ? "source-over" : "lighter";
 
-    beams.forEach(function (b, i) {
-      var y = b.y + Math.sin(t * 0.0004 * b.speed + b.phase) * 14;
-      var g = ctx.createLinearGradient(0, 0, w, 0);
-      g.addColorStop(0, "transparent");
-      g.addColorStop(0.5, i === 1 ? c2 : c1);
-      g.addColorStop(1, "transparent");
-      ctx.strokeStyle = g;
-      ctx.globalAlpha = light ? 0.35 : 0.5;
-      ctx.lineWidth = 1.5;
-      ctx.shadowBlur = 14; ctx.shadowColor = i === 1 ? c2 : c1;
-      ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); ctx.stroke();
-    });
-    ctx.shadowBlur = 0;
 
     packets.forEach(function (p, i) {
       ctx.strokeStyle = p.hue === 1 ? c1 : c2;
