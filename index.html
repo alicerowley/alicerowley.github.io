@@ -9,37 +9,94 @@
 </head>
 <body>
   <header class="site-header">
-    <a class="brand" href="#top">Alice Rowley</a>
+    <a class="brand" href="#top"><span class="dot"></span>Alice Rowley</a>
     <nav>
       <a href="#about">About</a>
+      <a href="#physics">Physics</a>
       <a href="#research">Research</a>
       <a href="#experience">Experience</a>
       <a href="#skills">Skills</a>
       <a href="#contact">Contact</a>
-      <button id="theme-toggle" aria-label="Toggle dark mode">◐</button>
+      <button id="theme-toggle" aria-label="Toggle light and dark theme">◐</button>
     </nav>
   </header>
 
   <main id="top">
     <section class="hero">
-      <h1>Alice Rowley</h1>
-      <p class="lead">Electrical engineering undergraduate at UC San Diego, studying how to generate light with 2D materials and plasmonics.</p>
-      <p><a class="btn" href="#research">See my research</a> <a class="btn ghost" href="#contact">Get in touch</a></p>
+      <canvas id="laser-canvas" aria-hidden="true"></canvas>
+      <div class="hero-inner">
+        <p class="eyebrow">E = hν</p>
+        <h1>Alice Rowley</h1>
+        <p class="lead">Electrical engineering undergraduate at UC San Diego, finding new ways to turn electrons into light with 2D materials and plasmonics.</p>
+        <p class="tags"><span>2D materials</span><span>plasmonics</span><span>quantum wells</span><span>photonics</span></p>
+      </div>
     </section>
 
     <section id="about">
-      <h2>About</h2>
-      <p>I'm a B.S. Electrical Engineering student at UC San Diego (expected June 2027) in the Electrical and Computer Engineering Honors Program, with focuses in electronic devices and materials and in photonics. My interest in light-matter interactions started in my first solid-state electronics class, where I learned how photons are emitted through electron-hole recombination. Since then I've wanted to understand the mechanisms of light generation and find new ways to make emitters more efficient.</p>
-      <p>I'm also interested in teaching and outreach, and I want to build a career in research and education.</p>
-      <ul class="facts">
-        <li><strong>GPA</strong> 3.83 / 4.0</li>
-        <li><strong>Honors</strong> Provost Honors 2023–24 and 2024–25; AP Scholar with Honors</li>
-        <li><strong>Training</strong> UCSD MRSEC undergraduate trainee</li>
-      </ul>
+      <h2><span class="num">01</span>About</h2>
+      <div class="about-grid">
+        <div>
+          <p>I'm a B.S. Electrical Engineering student at UC San Diego (expected June 2027) in the Electrical and Computer Engineering Honors Program, with focuses in electronic devices and materials and in photonics. My interest in light-matter interactions started in my first solid-state electronics class, where I learned how photons are emitted through electron-hole recombination. Since then I've wanted to understand the mechanisms of light generation and find new ways to make emitters more efficient.</p>
+          <p>I'm also interested in teaching and outreach, and I want to build a career in research and education.</p>
+          <ul class="facts">
+            <li><strong>GPA</strong> 3.83 / 4.0</li>
+            <li><strong>Honors</strong> Provost Honors 2023–24 and 2024–25; AP Scholar with Honors</li>
+            <li><strong>Training</strong> UCSD MRSEC undergraduate trainee</li>
+          </ul>
+        </div>
+        <figure class="photo">
+          <img src="images/optical-bench-1.jpg" alt="Alice working at a laptop beside an optical microscope built on a rail of Thorlabs components on an optical table" loading="lazy">
+          <figcaption>At the optical bench in the lab.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section id="physics">
+      <h2><span class="num">02</span>The physics I work on</h2>
+      <div class="physics-grid">
+        <div>
+          <p>My research is on light emitters based on <strong>resonant inelastic electron tunneling</strong>. Electrons tunnel through a barrier into a quantum well, and some lose energy in the process. Coupling that energy to a plasmonic structure can speed up radiative emission, so more of it escapes as light.</p>
+          <p>I build the quantum wells from stacked 2D materials, whose interfaces are atomically smooth. The open questions I care about are tunneling-current density, metal-induced quenching, and how much brighter these devices can get.</p>
+        </div>
+        <figure class="diagram">
+          <svg viewBox="0 0 420 260" role="img" aria-label="Energy diagram: an electron tunnels through a barrier into a quantum well and emits a photon">
+            <defs>
+              <linearGradient id="beam" x1="0" x2="1">
+                <stop offset="0" stop-color="var(--c2)" stop-opacity="0"/>
+                <stop offset="1" stop-color="var(--c2)"/>
+              </linearGradient>
+            </defs>
+            <!-- barriers -->
+            <rect x="20" y="40" width="110" height="180" class="bar"/>
+            <rect x="290" y="40" width="110" height="180" class="bar"/>
+            <rect x="130" y="40" width="160" height="180" class="well"/>
+            <text x="75" y="30" class="lbl" text-anchor="middle">metal</text>
+            <text x="210" y="30" class="lbl" text-anchor="middle">2D quantum well</text>
+            <text x="345" y="30" class="lbl" text-anchor="middle">metal</text>
+            <!-- levels -->
+            <line x1="145" y1="100" x2="275" y2="100" class="level"/>
+            <line x1="145" y1="160" x2="275" y2="160" class="level"/>
+            <text x="280" y="104" class="lbl small">E₂</text>
+            <text x="280" y="164" class="lbl small">E₁</text>
+            <!-- wavefunction -->
+            <path d="M145 160 Q 177 130 210 160 T 275 160" class="wave" fill="none"/>
+            <!-- electron -->
+            <circle r="7" class="electron">
+              <animateMotion dur="3.2s" repeatCount="indefinite" path="M60 100 L130 100 L170 100 L210 100 L210 160"/>
+            </circle>
+            <!-- photon -->
+            <path d="M215 165 q10 -14 20 0 t20 0 t20 0 t20 0 t20 0" class="photon" fill="none">
+              <animate attributeName="stroke-opacity" values="0;0;1;0" keyTimes="0;0.55;0.7;1" dur="3.2s" repeatCount="indefinite"/>
+            </path>
+            <text x="320" y="190" class="lbl small">hν</text>
+          </svg>
+          <figcaption>Schematic: an electron tunnels in, relaxes in the well and emits a photon.</figcaption>
+        </figure>
+      </div>
     </section>
 
     <section id="research">
-      <h2>Research</h2>
+      <h2><span class="num">03</span>Research</h2>
 
       <article class="card wide">
         <h3>Plasmon-enhanced tunneling emitters</h3>
@@ -50,12 +107,18 @@
       <article class="card wide">
         <h3>2D material integration platform</h3>
         <p class="meta">UCSD Summer Research Internship Program · April – September 2026</p>
-        <ul>
-          <li>Built a 2D transfer system from scratch, including a modular incident-light cage microscope for imaging exfoliated flakes.</li>
-          <li>Wrote a Python transfer-matrix simulation that predicts the thickness-dependent color of 2D materials, so suitable flakes can be identified by eye.</li>
-          <li>Developed a more reliable stamp-transfer procedure that eliminated polymer delamination and shrank the stamp pick-up area from 1 mm to 100 µm.</li>
-          <li>Presented the work as an oral talk: <em>Applications of 2D Materials in Nano-device Construction</em>, Summer Research Conference, UCSD, August 2026.</li>
-        </ul>
+        <div class="split">
+          <ul>
+            <li>Built a 2D transfer system from scratch, including a modular incident-light cage microscope for imaging exfoliated flakes.</li>
+            <li>Wrote a Python transfer-matrix simulation that predicts the thickness-dependent color of 2D materials, so suitable flakes can be identified by eye.</li>
+            <li>Developed a more reliable stamp-transfer procedure that eliminated polymer delamination and shrank the stamp pick-up area from 1 mm to 100 µm.</li>
+            <li>Presented the work as an oral talk: <em>Applications of 2D Materials in Nano-device Construction</em>, Summer Research Conference, UCSD, August 2026.</li>
+          </ul>
+          <figure class="photo">
+            <img src="images/optical-bench-2.jpg" alt="Alice handling a thin sample next to an optical microscope assembled on a rail of Thorlabs components" loading="lazy">
+            <figcaption>Setting up a sample at the imaging bench.</figcaption>
+          </figure>
+        </div>
       </article>
 
       <article class="card wide">
@@ -78,7 +141,7 @@
     </section>
 
     <section id="experience">
-      <h2>Experience</h2>
+      <h2><span class="num">04</span>Experience</h2>
       <ul class="timeline">
         <li>
           <span class="when">Sep 2025 – Dec 2025</span>
@@ -108,7 +171,7 @@
     </section>
 
     <section id="skills">
-      <h2>Skills</h2>
+      <h2><span class="num">05</span>Skills</h2>
       <div class="grid">
         <article class="card">
           <h3>Computational</h3>
@@ -126,7 +189,7 @@
     </section>
 
     <section id="contact">
-      <h2>Contact</h2>
+      <h2><span class="num">06</span>Contact</h2>
       <p>
         <a href="mailto:alrowley@ucsd.edu">alrowley@ucsd.edu</a> ·
         <a href="https://github.com/alicerowley">GitHub</a> · La Jolla, CA
