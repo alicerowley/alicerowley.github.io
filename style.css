@@ -135,3 +135,4 @@ footer { text-align: center; color: var(--muted); padding: 64px 24px 32px; font:
 .pair img { aspect-ratio: 4 / 3; object-fit: cover; max-height: 240px; }
 .photo-pair { margin-top: 24px; }
 .pair img { object-position: center 25%; }
+.pair img, .photo img { box-shadow: none; }
