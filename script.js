@@ -13,6 +13,7 @@
 
   // Hero animation: laser beams plus drifting photon wave packets.
   var canvas = document.getElementById("laser-canvas");
+  if (!canvas) return; // pages without the hero animation
   var ctx = canvas.getContext("2d");
   var reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
   var w, h, dpr, packets = [], beams = [];
